@@ -1,0 +1,40 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @golf_course %>
+
+<div style="margin-top: 2rem;">
+  <h2>Scores</h2>
+  <% if @golf_course.scores.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Date Played</th>
+          <th>Score</th>
+          <th colspan="2"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @golf_course.scores.order(date_played: :desc).each do |score| %>
+          <tr>
+            <td><%= score.date_played.strftime("%B %d, %Y") %></td>
+            <td><%= score.score %></td>
+            <td><%= link_to "View", score %></td>
+            <td><%= link_to "Edit", edit_score_path(score) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No scores recorded yet.</p>
+  <% end %>
+  <p style="margin-top: 1rem;">
+    <%= link_to "Add New Score", new_score_path(golf_course_id: @golf_course.id) %>
+  </p>
+</div>
+
+<div style="margin-top: 2rem;">
+  <%= link_to "Edit this golf course", edit_golf_course_path(@golf_course) %> |
+  <%= link_to "Back to golf courses", golf_courses_path %>
+
+  <%= button_to "Destroy this golf course", @golf_course, method: :delete %>
+</div>

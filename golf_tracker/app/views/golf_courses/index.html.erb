@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Golf courses" %>
+
+<h1>Golf courses</h1>
+
+<div id="golf_courses">
+  <% @golf_courses.each do |golf_course| %>
+    <%= render golf_course %>
+    <p>
+      <%= link_to "Show this golf course", golf_course %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New golf course", new_golf_course_path %>

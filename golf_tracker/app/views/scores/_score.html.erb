@@ -1,0 +1,17 @@
+<div id="<%= dom_id score %>">
+  <div>
+    <strong>Golf course:</strong>
+    <%= link_to score.golf_course.name, score.golf_course %>
+  </div>
+
+  <div>
+    <strong>Score:</strong>
+    <%= score.score %>
+  </div>
+
+  <div>
+    <strong>Date played:</strong>
+    <%= score.date_played.strftime("%B %d, %Y") %>
+  </div>
+
+</div>
